@@ -1,0 +1,186 @@
+[
+  {
+    "endpoint": "/api/carbon/calculate",
+    "method": "POST",
+    "description": "Calculate a footprint from activity data using administrator-approved emission factors. Set save=true to persist the assessment.",
+    "request": {
+      "body": {
+        "assessment_type": "string: personal | business | organizational (optional, default personal)",
+        "subject_name": "string (optional)",
+        "country": "string ISO-3166-1 alpha-2 (optional, default KE)",
+        "start_date": "string YYYY-MM-DD (optional)",
+        "end_date": "string YYYY-MM-DD (optional)",
+        "save": "boolean (optional, default false)",
+        "activities": "array of {category, activity_type, quantity, unit, ...method fields} (required)"
+      }
+    },
+    "responses": {
+      "200": { "$ref": "../examples/carbon/calculate.200.json" },
+      "400": { "$ref": "../examples/errors/400.json" },
+      "401": { "$ref": "../examples/errors/401.json" }
+    }
+  },
+  {
+    "endpoint": "/api/carbon/assessments",
+    "method": "GET",
+    "description": "List the current user's assessments with pagination and optional filters.",
+    "request": {
+      "params": {
+        "page": "integer (optional, default 1)",
+        "per_page": "integer (optional, default 10, max 100)",
+        "assessment_type": "string (optional)",
+        "status": "string (optional)",
+        "search": "string (optional)"
+      }
+    },
+    "responses": {
+      "200": { "$ref": "../examples/carbon/assessments.list.200.json" },
+      "401": { "$ref": "../examples/errors/401.json" }
+    }
+  },
+  {
+    "endpoint": "/api/carbon/assessments",
+    "method": "POST",
+    "description": "Calculate and save a new assessment owned by the current user.",
+    "request": {
+      "body": {
+        "assessment_type": "string (required)",
+        "subject_name": "string (required)",
+        "activities": "array (required)"
+      }
+    },
+    "responses": {
+      "201": { "$ref": "../examples/carbon/assessments.post.201.json" },
+      "400": { "$ref": "../examples/errors/400.json" },
+      "401": { "$ref": "../examples/errors/401.json" }
+    }
+  },
+  {
+    "endpoint": "/api/carbon/assessments/{id}",
+    "method": "GET",
+    "description": "Retrieve a single assessment with its activity records and factor snapshots.",
+    "responses": {
+      "200": { "$ref": "../examples/carbon/assessment.get.200.json" },
+      "401": { "$ref": "../examples/errors/401.json" },
+      "403": { "$ref": "../examples/errors/403.json" },
+      "404": { "$ref": "../examples/errors/404.json" }
+    }
+  },
+  {
+    "endpoint": "/api/carbon/assessments/{id}",
+    "method": "DELETE",
+    "description": "Soft-delete an assessment owned by the current user.",
+    "responses": {
+      "200": { "$ref": "../examples/carbon/delete.200.json" },
+      "401": { "$ref": "../examples/errors/401.json" },
+      "403": { "$ref": "../examples/errors/403.json" },
+      "404": { "$ref": "../examples/errors/404.json" }
+    }
+  },
+  {
+    "endpoint": "/api/carbon/assessments/{id}/results",
+    "method": "GET",
+    "description": "Retrieve totals, breakdowns, waste metrics and methodology metadata for a saved assessment.",
+    "responses": {
+      "200": { "$ref": "../examples/carbon/results.get.200.json" },
+      "401": { "$ref": "../examples/errors/401.json" },
+      "403": { "$ref": "../examples/errors/403.json" },
+      "404": { "$ref": "../examples/errors/404.json" }
+    }
+  },
+  {
+    "endpoint": "/api/carbon/recommendations/{id}",
+    "method": "GET",
+    "description": "Retrieve prioritised recommendations for a saved assessment.",
+    "responses": {
+      "200": { "$ref": "../examples/carbon/recommendations.get.200.json" },
+      "401": { "$ref": "../examples/errors/401.json" },
+      "403": { "$ref": "../examples/errors/403.json" },
+      "404": { "$ref": "../examples/errors/404.json" }
+    }
+  },
+  {
+    "endpoint": "/api/carbon/categories",
+    "method": "GET",
+    "description": "List supported assessment categories, activity types, waste methods and assessment types.",
+    "responses": {
+      "200": { "$ref": "../examples/carbon/categories.get.200.json" },
+      "401": { "$ref": "../examples/errors/401.json" }
+    }
+  },
+  {
+    "endpoint": "/api/carbon/emission-factors",
+    "method": "GET",
+    "description": "Browse approved, active emission factors with their full provenance.",
+    "request": {
+      "params": {
+        "category": "string (optional)",
+        "country": "string ISO country code (optional)",
+        "search": "string (optional)"
+      }
+    },
+    "responses": {
+      "200": { "$ref": "../examples/carbon/emission_factors.list.200.json" },
+      "401": { "$ref": "../examples/errors/401.json" }
+    }
+  },
+  {
+    "endpoint": "/api/admin/carbon/assessments",
+    "method": "GET",
+    "description": "Administrator view of all assessments.",
+    "responses": {
+      "200": { "$ref": "../examples/carbon/assessments.list.200.json" },
+      "401": { "$ref": "../examples/errors/401.json" },
+      "403": { "$ref": "../examples/errors/403.json" }
+    }
+  },
+  {
+    "endpoint": "/api/admin/carbon/emission-factors",
+    "method": "POST",
+    "description": "Create an emission factor with mandatory source and methodology provenance. New factors start pending approval.",
+    "request": {
+      "body": {
+        "name": "string (required)",
+        "category": "string (required)",
+        "activity_type": "string (required)",
+        "emission_value": "number >= 0 (required)",
+        "unit": "string (required)",
+        "co2e_conversion_basis": "string (required)",
+        "geographic_applicability": "string (required)",
+        "source_organization": "string (required)",
+        "source_reference": "string (required)",
+        "publication_year": "integer (required)",
+        "methodology_version": "string (optional, default 1.0)"
+      }
+    },
+    "responses": {
+      "201": { "$ref": "../examples/carbon/admin.emission_factor.post.201.json" },
+      "400": { "$ref": "../examples/errors/400.json" },
+      "401": { "$ref": "../examples/errors/401.json" },
+      "403": { "$ref": "../examples/errors/403.json" }
+    }
+  },
+  {
+    "endpoint": "/api/admin/carbon/emission-factors/{id}",
+    "method": "PUT",
+    "description": "Update an emission factor; every change is written to the audit log.",
+    "responses": {
+      "200": { "$ref": "../examples/carbon/admin.emission_factor.put.200.json" },
+      "400": { "$ref": "../examples/errors/400.json" },
+      "401": { "$ref": "../examples/errors/401.json" },
+      "403": { "$ref": "../examples/errors/403.json" },
+      "404": { "$ref": "../examples/errors/404.json" }
+    }
+  },
+  {
+    "endpoint": "/api/admin/carbon/emission-factors/{id}/approve",
+    "method": "POST",
+    "description": "Approve a factor for use in calculations.",
+    "responses": {
+      "200": { "$ref": "../examples/carbon/admin.emission_factor.approve.200.json" },
+      "401": { "$ref": "../examples/errors/401.json" },
+      "403": { "$ref": "../examples/errors/403.json" },
+      "404": { "$ref": "../examples/errors/404.json" }
+    }
+  }
+]

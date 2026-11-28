@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "message": "Recommendations retrieved",
+  "data": [
+    {
+      "id": 4,
+      "assessment_id": 12,
+      "category": "energy",
+      "title": "Improve energy efficiency",
+      "description": "Audit lighting, motors and appliances. Reduction potential is an illustrative planning estimate.",
+      "priority": 1,
+      "estimated_reduction_kg": 4.927
+    }
+  ]
+}

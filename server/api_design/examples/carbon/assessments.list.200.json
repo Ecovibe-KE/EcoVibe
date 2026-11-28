@@ -1,0 +1,19 @@
+{
+  "status": "success",
+  "message": "Assessments retrieved successfully",
+  "data": {
+    "assessments": [
+      {
+        "id": 12,
+        "owner_id": 3,
+        "assessment_type": "business",
+        "subject_name": "Mombasa office",
+        "country": "KE",
+        "status": "completed",
+        "total_kg_co2e": 2512.79,
+        "total_tonnes_co2e": 2.51279
+      }
+    ],
+    "pagination": { "page": 1, "pages": 1, "per_page": 10, "total": 1 }
+  }
+}

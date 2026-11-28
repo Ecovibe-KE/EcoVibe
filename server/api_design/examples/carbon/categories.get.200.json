@@ -1,0 +1,30 @@
+{
+  "status": "success",
+  "message": "Categories retrieved successfully",
+  "data": {
+    "categories": [
+      {
+        "key": "energy",
+        "label": "Energy consumption",
+        "description": "Purchased electricity and fuel combustion.",
+        "activity_types": ["electricity", "diesel", "petrol", "lpg", "kerosene"]
+      },
+      {
+        "key": "waste",
+        "label": "Waste management",
+        "description": "Waste generation and treatment routes.",
+        "activity_types": ["organic", "plastic", "paper_cardboard", "glass", "metal"]
+      }
+    ],
+    "waste_methods": [
+      "landfill",
+      "open_dumping",
+      "incineration",
+      "recycling",
+      "composting",
+      "anaerobic_digestion",
+      "reuse"
+    ],
+    "assessment_types": ["personal", "business", "organizational"]
+  }
+}
