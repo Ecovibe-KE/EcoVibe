@@ -82,6 +82,7 @@ and `server/api_design/examples/carbon/`. Main endpoints:
 - `GET|POST /api/carbon/assessments` — list owned assessments / create
 - `GET|DELETE /api/carbon/assessments/{id}` — detail / soft-delete
 - `GET /api/carbon/assessments/{id}/results`
+- `GET /api/carbon/assessments/{id}/report.csv` — authenticated CSV with factor provenance
 - `GET /api/carbon/recommendations/{id}`
 - `GET /api/carbon/categories`
 - `GET /api/carbon/emission-factors` — approved, active factors with provenance
@@ -92,6 +93,24 @@ and `server/api_design/examples/carbon/`. Main endpoints:
 
 Private assessments are scoped to their owner; admins may view all
 assessments. Factor management endpoints require an admin role.
+
+## Frontend
+
+The calculator is part of the authenticated dashboard, not a standalone app:
+
+| Route | Purpose |
+| --- | --- |
+| `/dashboard/carbon` | Assessment setup, six activity categories, preview and save |
+| `/dashboard/carbon/history` | Owner-scoped assessment list with filters and deletion |
+| `/dashboard/carbon/assessments/{id}` | Results dashboard, recommendations and report downloads |
+| `/dashboard/carbon/factors` | Admin-only factor catalogue and approval workflow |
+
+Categories and unit suggestions are fetched from the API. Emission factor
+values are never embedded in client code. The dashboard shows the resolved
+factor snapshot (source, publication year and geography) for every activity,
+plus warnings where no approved factor was available. Saved assessments can be
+downloaded as CSV through the authenticated endpoint or as a PDF generated
+locally from API data. No report is written to a public or static directory.
 
 ## Validation
 
@@ -106,3 +125,15 @@ Tests cover unit conversion, factor selection and approval gating, decimal
 accuracy, scope classification, missing-factor handling, waste metrics,
 double-count prevention, reproducibility after factor changes, owner/admin
 authorisation, audit logging and API response envelopes.
+
+Client checks (from `client/`):
+
+```bash
+npm test -- --run tests/api/services/carbon.test.js tests/components/carbon
+npm run build
+npx eslint src/components/carbon src/api/services/carbon.js src/utils/carbonReport.js \
+  src/utils/carbonResults.js tests/api/services/carbon.test.js tests/components/carbon
+```
+
+The full client suite has two pre-existing failures in
+`tests/components/Partnerships.test.jsx` unrelated to the calculator.

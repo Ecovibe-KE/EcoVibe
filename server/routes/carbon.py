@@ -5,9 +5,12 @@ envelope. Assessments are owner-scoped; administrators may inspect all
 assessments and manage emission factors.
 """
 
+import csv
+import io
+import logging
 from datetime import date
 
-from flask import Blueprint, request
+from flask import Blueprint, Response, request
 from flask_jwt_extended import get_jwt_identity, jwt_required
 from flask_restful import Api, Resource
 
@@ -25,6 +28,7 @@ from utils.responses import restful_response
 
 carbon_bp = Blueprint("carbon", __name__)
 api = Api(carbon_bp)
+logger = logging.getLogger(__name__)
 
 ADMIN_ROLES = ("admin", "super_admin")
 UPDATABLE_FACTOR_FIELDS = (
@@ -249,6 +253,139 @@ class CarbonAssessmentResultsResource(Resource):
             assessment.result.to_dict(include_activities=True),
             "Results retrieved",
             200,
+        )
+
+
+class CarbonAssessmentReportResource(Resource):
+    """Authenticated CSV export of a complete assessment."""
+
+    @jwt_required()
+    def get(self, assessment_id):
+        user = current_user()
+        if not user:
+            return error("User not found", 404)
+        assessment = db.session.get(CarbonAssessment, assessment_id)
+        if not assessment or assessment.is_deleted:
+            return error("Assessment not found", 404)
+        if not can_access(assessment, user):
+            return error("Not authorized to download this report", 403)
+        if not assessment.result:
+            return error("Results are not available for this assessment", 404)
+
+        output = io.StringIO()
+        writer = csv.writer(output)
+        writer.writerow(["EcoVibe carbon footprint report"])
+        writer.writerow(["Assessment ID", assessment.id])
+        writer.writerow(["Subject", assessment.subject_name])
+        writer.writerow(["Assessment type", assessment.assessment_type])
+        writer.writerow(["Country", assessment.country])
+        writer.writerow(["Reporting period", assessment.result.period_label])
+        writer.writerow(["Status", assessment.status])
+        writer.writerow(["Total kg CO2e", assessment.total_kg_co2e])
+        writer.writerow(["Total tonnes CO2e", assessment.total_tonnes_co2e])
+        writer.writerow(
+            [
+                "Methodology",
+                assessment.result.methodology_version,
+                assessment.result.engine_version,
+            ]
+        )
+        writer.writerow([])
+
+        writer.writerow(["Emissions by category (kg CO2e)"])
+        for key, value in sorted(assessment.result.by_category.items()):
+            writer.writerow([key, value])
+        writer.writerow([])
+
+        writer.writerow(["Emissions by GHG Protocol scope (kg CO2e)"])
+        for key, value in sorted(assessment.result.by_scope.items()):
+            writer.writerow([key, value])
+        writer.writerow([])
+
+        writer.writerow(["Emissions by greenhouse gas (kg CO2e)"])
+        for key, value in sorted(assessment.result.by_gas.items()):
+            writer.writerow([key, value])
+        writer.writerow([])
+
+        writer.writerow(
+            [
+                "Activity",
+                "Category",
+                "Type",
+                "Quantity",
+                "Unit",
+                "Scope",
+                "Emissions kg CO2e",
+                "Factor value",
+                "Factor unit",
+                "Source organisation",
+                "Source reference",
+                "Publication year",
+                "Calculation note",
+            ]
+        )
+        for activity in assessment.activities:
+            snapshot = activity.factor_snapshot or {}
+            writer.writerow(
+                [
+                    activity.description or "",
+                    activity.category,
+                    activity.activity_type,
+                    activity.quantity,
+                    activity.unit,
+                    activity.scope or "",
+                    (
+                        activity.emissions_kg_co2e
+                        if activity.emissions_kg_co2e is not None
+                        else ""
+                    ),
+                    snapshot.get("emission_value", ""),
+                    snapshot.get("unit", ""),
+                    snapshot.get("source_organization", ""),
+                    snapshot.get("source_reference", ""),
+                    snapshot.get("publication_year", ""),
+                    activity.calculation_note or "",
+                ]
+            )
+        writer.writerow([])
+
+        writer.writerow(["Waste metrics", "Value"])
+        for key, value in assessment.result.waste_metrics.items():
+            writer.writerow([key, value if not isinstance(value, dict) else ""])
+            if isinstance(value, dict):
+                for sub_key, sub_value in value.items():
+                    writer.writerow([f"  {sub_key}", sub_value])
+        writer.writerow([])
+
+        writer.writerow(
+            ["Priority", "Category", "Recommendation", "Illustrative reduction kg"]
+        )
+        for recommendation in sorted(
+            assessment.recommendations, key=lambda item: item.priority
+        ):
+            writer.writerow(
+                [
+                    recommendation.priority,
+                    recommendation.category,
+                    recommendation.title,
+                    recommendation.estimated_reduction_kg,
+                ]
+            )
+
+        filename = f"ecovibe-carbon-assessment-{assessment.id}.csv"
+        logger.info(
+            "Carbon CSV report downloaded: assessment_id=%s user_id=%s",
+            assessment.id,
+            user.id,
+        )
+        return Response(
+            output.getvalue(),
+            mimetype="text/csv; charset=utf-8",
+            headers={
+                "Content-Disposition": f'attachment; filename="{filename}"',
+                "Cache-Control": "no-store",
+                "X-Content-Type-Options": "nosniff",
+            },
         )
 
 
@@ -477,6 +614,9 @@ api.add_resource(CarbonAssessmentListResource, "/carbon/assessments")
 api.add_resource(CarbonAssessmentResource, "/carbon/assessments/<int:assessment_id>")
 api.add_resource(
     CarbonAssessmentResultsResource, "/carbon/assessments/<int:assessment_id>/results"
+)
+api.add_resource(
+    CarbonAssessmentReportResource, "/carbon/assessments/<int:assessment_id>/report.csv"
 )
 api.add_resource(
     CarbonRecommendationsResource, "/carbon/recommendations/<int:assessment_id>"

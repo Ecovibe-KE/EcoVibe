@@ -391,6 +391,45 @@ class TestCarbonAPI:
         assert body["data"]["assessment"]["owner_id"] == user.id
         assert CarbonAssessment.query.count() == 1
 
+    def test_authenticated_csv_report_scopes_access_and_includes_provenance(
+        self, client, session
+    ):
+        make_factor(session)
+        owner = make_user(session, "report-owner@example.com", Role.CLIENT)
+        other = make_user(session, "report-other@example.com", Role.CLIENT)
+        created = client.post(
+            "/api/carbon/assessments",
+            json={
+                "assessment_type": "personal",
+                "subject_name": "Report test",
+                "activities": [
+                    {
+                        "category": "energy",
+                        "activity_type": "electricity",
+                        "quantity": 100,
+                        "unit": "kWh",
+                    }
+                ],
+            },
+            headers=auth_header(owner),
+        )
+        assert created.status_code == 201, created.get_json()
+        assessment_id = created.get_json()["data"]["assessment"]["id"]
+        url = f"/api/carbon/assessments/{assessment_id}/report.csv"
+
+        assert client.get(url).status_code == 401
+        assert client.get(url, headers=auth_header(other)).status_code == 403
+
+        response = client.get(url, headers=auth_header(owner))
+        assert response.status_code == 200
+        assert response.headers["Content-Type"].startswith("text/csv")
+        assert "attachment" in response.headers["Content-Disposition"]
+        assert response.headers["Cache-Control"] == "no-store"
+        body = response.get_data(as_text=True)
+        assert "Report test" in body
+        assert "Test reference v1" in body
+        assert "Factor value" in body
+
     def test_owner_cannot_access_another_users_assessment(self, client, session):
         owner = make_user(session, "owner@example.com", Role.CLIENT)
         other = make_user(session, "other@example.com", Role.CLIENT)

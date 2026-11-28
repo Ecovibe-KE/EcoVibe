@@ -89,6 +89,30 @@
     }
   },
   {
+    "endpoint": "/api/carbon/assessments/{id}/report.csv",
+    "method": "GET",
+    "description": "Download an authenticated CSV report containing totals, breakdowns, activity-level factor provenance and recommendations. Returns a file stream rather than the standard JSON envelope.",
+    "responses": {
+      "200": {
+        "content_type": "text/csv; charset=utf-8",
+        "headers": {
+          "Content-Disposition": "attachment; filename=\"ecovibe-carbon-assessment-{id}.csv\"",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff"
+        }
+      },
+      "401": {
+        "$ref": "../examples/errors/401.json"
+      },
+      "403": {
+        "$ref": "../examples/errors/403.json"
+      },
+      "404": {
+        "$ref": "../examples/errors/404.json"
+      }
+    }
+  },
+  {
     "endpoint": "/api/carbon/recommendations/{id}",
     "method": "GET",
     "description": "Retrieve prioritised recommendations for a saved assessment.",
