@@ -178,7 +178,9 @@
       }
     },
     "responses": {
-      "201": { "$ref": "../examples/carbon/admin.emission_factor.post.201.json" },
+      "201": {
+        "$ref": "../examples/carbon/admin.emission_factor.post.201.json"
+      },
       "400": { "$ref": "../examples/errors/400.json" },
       "401": { "$ref": "../examples/errors/401.json" },
       "403": { "$ref": "../examples/errors/403.json" }
@@ -189,7 +191,9 @@
     "method": "PUT",
     "description": "Update an emission factor; every change is written to the audit log.",
     "responses": {
-      "200": { "$ref": "../examples/carbon/admin.emission_factor.put.200.json" },
+      "200": {
+        "$ref": "../examples/carbon/admin.emission_factor.put.200.json"
+      },
       "400": { "$ref": "../examples/errors/400.json" },
       "401": { "$ref": "../examples/errors/401.json" },
       "403": { "$ref": "../examples/errors/403.json" },
@@ -201,7 +205,9 @@
     "method": "POST",
     "description": "Approve a factor for use in calculations.",
     "responses": {
-      "200": { "$ref": "../examples/carbon/admin.emission_factor.approve.200.json" },
+      "200": {
+        "$ref": "../examples/carbon/admin.emission_factor.approve.200.json"
+      },
       "401": { "$ref": "../examples/errors/401.json" },
       "403": { "$ref": "../examples/errors/403.json" },
       "404": { "$ref": "../examples/errors/404.json" }

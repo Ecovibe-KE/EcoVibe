@@ -13,7 +13,13 @@
         "key": "waste",
         "label": "Waste management",
         "description": "Waste generation and treatment routes.",
-        "activity_types": ["organic", "plastic", "paper_cardboard", "glass", "metal"]
+        "activity_types": [
+          "organic",
+          "plastic",
+          "paper_cardboard",
+          "glass",
+          "metal"
+        ]
       }
     ],
     "waste_methods": [
