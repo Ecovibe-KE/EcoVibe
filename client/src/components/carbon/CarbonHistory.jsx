@@ -36,7 +36,8 @@ const CarbonHistory = () => {
           setError("");
         }
       } catch (loadError) {
-        if (active) setError(loadError.message || "Could not load assessment history");
+        if (active)
+          setError(loadError.message || "Could not load assessment history");
       } finally {
         if (active) setLoading(false);
       }
@@ -51,7 +52,8 @@ const CarbonHistory = () => {
     setFilters((previous) => ({ ...previous, [field]: value, page: 1 }));
 
   const handleDelete = async (assessment) => {
-    if (!window.confirm(`Delete assessment “${assessment.subject_name}”?`)) return;
+    if (!window.confirm(`Delete assessment “${assessment.subject_name}”?`))
+      return;
     try {
       await deleteCarbonAssessment(assessment.id);
       toast.success("Assessment deleted");
@@ -90,11 +92,15 @@ const CarbonHistory = () => {
               />
             </div>
             <div>
-              <Form.Label className="carbon-form-label">Assessment type</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Assessment type
+              </Form.Label>
               <Form.Select
                 aria-label="Filter by assessment type"
                 value={filters.assessment_type}
-                onChange={(event) => setFilter("assessment_type", event.target.value)}
+                onChange={(event) =>
+                  setFilter("assessment_type", event.target.value)
+                }
               >
                 <option value="">All types</option>
                 <option value="personal">Personal</option>
@@ -120,7 +126,9 @@ const CarbonHistory = () => {
           {loading ? (
             <Alert variant="info">Loading assessments…</Alert>
           ) : data.assessments.length === 0 ? (
-            <div className="carbon-empty">No assessments match these filters.</div>
+            <div className="carbon-empty">
+              No assessments match these filters.
+            </div>
           ) : (
             <Table responsive hover className="carbon-table">
               <thead>
@@ -138,7 +146,9 @@ const CarbonHistory = () => {
                 {data.assessments.map((assessment) => (
                   <tr key={assessment.id}>
                     <td>{assessment.subject_name}</td>
-                    <td className="text-capitalize">{assessment.assessment_type}</td>
+                    <td className="text-capitalize">
+                      {assessment.assessment_type}
+                    </td>
                     <td>{assessment.reporting_period || "Not specified"}</td>
                     <td>{fmt(assessment.total_tonnes_co2e, 4)}</td>
                     <td>
@@ -184,7 +194,8 @@ const CarbonHistory = () => {
             <Row className="align-items-center mt-3">
               <Col>
                 <span className="carbon-hint">
-                  Page {pagination.page} of {pagination.pages} · {pagination.total} assessments
+                  Page {pagination.page} of {pagination.pages} ·{" "}
+                  {pagination.total} assessments
                 </span>
               </Col>
               <Col className="d-flex justify-content-end gap-2">
@@ -193,7 +204,10 @@ const CarbonHistory = () => {
                   size="sm"
                   disabled={filters.page <= 1}
                   onClick={() =>
-                    setFilters((previous) => ({ ...previous, page: previous.page - 1 }))
+                    setFilters((previous) => ({
+                      ...previous,
+                      page: previous.page - 1,
+                    }))
                   }
                 >
                   Previous
@@ -203,7 +217,10 @@ const CarbonHistory = () => {
                   size="sm"
                   disabled={filters.page >= pagination.pages}
                   onClick={() =>
-                    setFilters((previous) => ({ ...previous, page: previous.page + 1 }))
+                    setFilters((previous) => ({
+                      ...previous,
+                      page: previous.page + 1,
+                    }))
                   }
                 >
                   Next

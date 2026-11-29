@@ -89,7 +89,9 @@ export const createEmissionFactor = (payload) =>
   request("post", ENDPOINTS.adminCarbonEmissionFactors, { data: payload });
 
 export const updateEmissionFactor = (id, payload) =>
-  request("put", ENDPOINTS.adminCarbonEmissionFactorById(id), { data: payload });
+  request("put", ENDPOINTS.adminCarbonEmissionFactorById(id), {
+    data: payload,
+  });
 
 export const approveEmissionFactor = (id) =>
   request("post", ENDPOINTS.adminCarbonEmissionFactorApprove(id));

@@ -1,5 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { Alert, Badge, Button, Card, Col, Form, Row, Table } from "react-bootstrap";
+import {
+  Alert,
+  Badge,
+  Button,
+  Card,
+  Col,
+  Form,
+  Row,
+  Table,
+} from "react-bootstrap";
 import { toast } from "react-toastify";
 import {
   approveEmissionFactor,
@@ -61,7 +70,8 @@ const CarbonFactorAdmin = () => {
         setFactors(factorResponse.data || []);
         setCategories(categoryResponse.data?.categories || []);
       } catch (loadError) {
-        if (active) setError(loadError.message || "Could not load emission factors");
+        if (active)
+          setError(loadError.message || "Could not load emission factors");
       } finally {
         if (active) setLoading(false);
       }
@@ -91,12 +101,17 @@ const CarbonFactorAdmin = () => {
       "source_reference",
       "publication_year",
     ];
-    const missing = required.filter((field) => String(form[field] || "").trim() === "");
+    const missing = required.filter(
+      (field) => String(form[field] || "").trim() === "",
+    );
     if (missing.length) {
       setFormError(`Complete all required fields: ${missing.join(", ")}`);
       return;
     }
-    if (!Number.isFinite(Number(form.emission_value)) || Number(form.emission_value) < 0) {
+    if (
+      !Number.isFinite(Number(form.emission_value)) ||
+      Number(form.emission_value) < 0
+    ) {
       setFormError("Emission value must be a non-negative number");
       return;
     }
@@ -109,11 +124,16 @@ const CarbonFactorAdmin = () => {
         publication_year: Number(form.publication_year),
         approval_status: "pending",
       };
-      ["treatment_method", "gwp_version", "country", "effective_date", "expiry_date", "notes"].forEach(
-        (field) => {
-          if (!String(payload[field] || "").trim()) delete payload[field];
-        },
-      );
+      [
+        "treatment_method",
+        "gwp_version",
+        "country",
+        "effective_date",
+        "expiry_date",
+        "notes",
+      ].forEach((field) => {
+        if (!String(payload[field] || "").trim()) delete payload[field];
+      });
       await createEmissionFactor(payload);
       await loadFactors();
       setForm(emptyFactor());
@@ -143,7 +163,9 @@ const CarbonFactorAdmin = () => {
       await loadFactors();
       toast.success("Factor deactivated");
     } catch (deactivateError) {
-      toast.error(deactivateError.message || "Could not deactivate this factor");
+      toast.error(
+        deactivateError.message || "Could not deactivate this factor",
+      );
     }
   };
 
@@ -153,11 +175,14 @@ const CarbonFactorAdmin = () => {
         <div>
           <h2>Emission factor catalogue</h2>
           <p className="text-muted mb-0">
-            Administer documented factors. New records remain pending until approved,
-            and every change is audited by the API.
+            Administer documented factors. New records remain pending until
+            approved, and every change is audited by the API.
           </p>
         </div>
-        <Button variant="success" onClick={() => setShowForm((value) => !value)}>
+        <Button
+          variant="success"
+          onClick={() => setShowForm((value) => !value)}
+        >
           {showForm ? "Cancel" : "Add factor"}
         </Button>
       </div>
@@ -198,12 +223,16 @@ const CarbonFactorAdmin = () => {
               </Form.Select>
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Activity type *</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Activity type *
+              </Form.Label>
               <Form.Control
                 list="carbon-factor-activity-types"
                 aria-label="Factor activity type"
                 value={form.activity_type}
-                onChange={(event) => setField("activity_type", event.target.value)}
+                onChange={(event) =>
+                  setField("activity_type", event.target.value)
+                }
               />
               <datalist id="carbon-factor-activity-types">
                 {activityTypes(form.category).map((type) => (
@@ -212,22 +241,30 @@ const CarbonFactorAdmin = () => {
               </datalist>
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Treatment method</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Treatment method
+              </Form.Label>
               <Form.Control
                 aria-label="Factor treatment method"
                 value={form.treatment_method}
-                onChange={(event) => setField("treatment_method", event.target.value)}
+                onChange={(event) =>
+                  setField("treatment_method", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Emission value *</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Emission value *
+              </Form.Label>
               <Form.Control
                 type="number"
                 min="0"
                 step="any"
                 aria-label="Factor emission value"
                 value={form.emission_value}
-                onChange={(event) => setField("emission_value", event.target.value)}
+                onChange={(event) =>
+                  setField("emission_value", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
@@ -239,19 +276,27 @@ const CarbonFactorAdmin = () => {
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Greenhouse gas</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Greenhouse gas
+              </Form.Label>
               <Form.Control
                 aria-label="Factor greenhouse gas"
                 value={form.greenhouse_gas}
-                onChange={(event) => setField("greenhouse_gas", event.target.value)}
+                onChange={(event) =>
+                  setField("greenhouse_gas", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">CO2e conversion basis *</Form.Label>
+              <Form.Label className="carbon-form-label">
+                CO2e conversion basis *
+              </Form.Label>
               <Form.Control
                 aria-label="Factor conversion basis"
                 value={form.co2e_conversion_basis}
-                onChange={(event) => setField("co2e_conversion_basis", event.target.value)}
+                onChange={(event) =>
+                  setField("co2e_conversion_basis", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
@@ -259,11 +304,15 @@ const CarbonFactorAdmin = () => {
               <Form.Control
                 aria-label="Factor GWP version"
                 value={form.gwp_version}
-                onChange={(event) => setField("gwp_version", event.target.value)}
+                onChange={(event) =>
+                  setField("gwp_version", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Geographic applicability *</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Geographic applicability *
+              </Form.Label>
               <Form.Control
                 aria-label="Factor geographic applicability"
                 value={form.geographic_applicability}
@@ -273,7 +322,9 @@ const CarbonFactorAdmin = () => {
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Country code</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Country code
+              </Form.Label>
               <Form.Control
                 aria-label="Factor country"
                 maxLength={2}
@@ -282,37 +333,53 @@ const CarbonFactorAdmin = () => {
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Source organisation *</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Source organisation *
+              </Form.Label>
               <Form.Control
                 aria-label="Factor source organisation"
                 value={form.source_organization}
-                onChange={(event) => setField("source_organization", event.target.value)}
+                onChange={(event) =>
+                  setField("source_organization", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Source reference *</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Source reference *
+              </Form.Label>
               <Form.Control
                 aria-label="Factor source reference"
                 value={form.source_reference}
-                onChange={(event) => setField("source_reference", event.target.value)}
+                onChange={(event) =>
+                  setField("source_reference", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Publication year *</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Publication year *
+              </Form.Label>
               <Form.Control
                 type="number"
                 aria-label="Factor publication year"
                 value={form.publication_year}
-                onChange={(event) => setField("publication_year", event.target.value)}
+                onChange={(event) =>
+                  setField("publication_year", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Effective date</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Effective date
+              </Form.Label>
               <Form.Control
                 type="date"
                 aria-label="Factor effective date"
                 value={form.effective_date}
-                onChange={(event) => setField("effective_date", event.target.value)}
+                onChange={(event) =>
+                  setField("effective_date", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
@@ -321,15 +388,21 @@ const CarbonFactorAdmin = () => {
                 type="date"
                 aria-label="Factor expiry date"
                 value={form.expiry_date}
-                onChange={(event) => setField("expiry_date", event.target.value)}
+                onChange={(event) =>
+                  setField("expiry_date", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group>
-              <Form.Label className="carbon-form-label">Methodology version</Form.Label>
+              <Form.Label className="carbon-form-label">
+                Methodology version
+              </Form.Label>
               <Form.Control
                 aria-label="Factor methodology version"
                 value={form.methodology_version}
-                onChange={(event) => setField("methodology_version", event.target.value)}
+                onChange={(event) =>
+                  setField("methodology_version", event.target.value)
+                }
               />
             </Form.Group>
             <Form.Group className="w-100">
@@ -344,8 +417,9 @@ const CarbonFactorAdmin = () => {
             </Form.Group>
           </div>
           <p className="carbon-hint mt-3">
-            Do not enter unverified values. Record the published source and geographic
-            limitations so reviewers can assess applicability before approval.
+            Do not enter unverified values. Record the published source and
+            geographic limitations so reviewers can assess applicability before
+            approval.
           </p>
           <Button type="submit" variant="success" disabled={busy}>
             {busy ? "Submitting…" : "Submit for approval"}
@@ -358,7 +432,9 @@ const CarbonFactorAdmin = () => {
           {loading ? (
             <Alert variant="info">Loading factors…</Alert>
           ) : factors.length === 0 ? (
-            <div className="carbon-empty">No emission factors have been added yet.</div>
+            <div className="carbon-empty">
+              No emission factors have been added yet.
+            </div>
           ) : (
             <Table responsive className="carbon-table">
               <thead>
@@ -378,7 +454,8 @@ const CarbonFactorAdmin = () => {
                     <td>{factor.name}</td>
                     <td>
                       {factor.category} / {factor.activity_type}
-                      {factor.treatment_method && ` (${factor.treatment_method})`}
+                      {factor.treatment_method &&
+                        ` (${factor.treatment_method})`}
                     </td>
                     <td>
                       {factor.emission_value} {factor.unit}
@@ -439,8 +516,8 @@ const CarbonFactorAdmin = () => {
       <Row className="mt-3">
         <Col>
           <p className="carbon-footnote mb-0">
-            Only approved, active factors are used by the calculation engine. Approval
-            and edits are recorded in the factor audit log.
+            Only approved, active factors are used by the calculation engine.
+            Approval and edits are recorded in the factor audit log.
           </p>
         </Col>
       </Row>

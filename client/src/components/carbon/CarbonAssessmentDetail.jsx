@@ -38,15 +38,18 @@ const CarbonAssessmentDetail = () => {
         const currentAssessment = assessmentResponse.data || {};
         const currentResults = resultsResponse.data || {};
         setAssessment(currentAssessment);
-        setResults(normalizeStoredResults(
-          currentAssessment,
-          currentResults,
-          recommendationsResponse.data || [],
-        ));
+        setResults(
+          normalizeStoredResults(
+            currentAssessment,
+            currentResults,
+            recommendationsResponse.data || [],
+          ),
+        );
         setRecommendations(recommendationsResponse.data || []);
         setError("");
       } catch (loadError) {
-        if (active) setError(loadError.message || "Could not load this assessment");
+        if (active)
+          setError(loadError.message || "Could not load this assessment");
       } finally {
         if (active) setLoading(false);
       }
@@ -93,7 +96,10 @@ const CarbonAssessmentDetail = () => {
     return (
       <div className="carbon-page">
         <Alert variant="danger">{error}</Alert>
-        <Link className="btn btn-outline-success" to="/dashboard/carbon/history">
+        <Link
+          className="btn btn-outline-success"
+          to="/dashboard/carbon/history"
+        >
           Back to history
         </Link>
       </div>
@@ -118,7 +124,10 @@ const CarbonAssessmentDetail = () => {
           </p>
         </div>
         <div className="carbon-actions">
-          <Link className="btn btn-outline-success" to="/dashboard/carbon/history">
+          <Link
+            className="btn btn-outline-success"
+            to="/dashboard/carbon/history"
+          >
             Back to history
           </Link>
           <Button variant="outline-danger" onClick={handleDelete}>
@@ -150,7 +159,9 @@ const CarbonAssessmentDetail = () => {
           <Card className="carbon-card">
             <Card.Body>
               <div className="carbon-summary-label">Methodology</div>
-              <div className="small">{assessment?.methodology_version || "-"}</div>
+              <div className="small">
+                {assessment?.methodology_version || "-"}
+              </div>
             </Card.Body>
           </Card>
         </Col>

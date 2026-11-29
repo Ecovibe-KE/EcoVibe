@@ -32,7 +32,10 @@ const fmt = (value, digits = 2) => {
 };
 
 const entriesToData = (record = {}) =>
-  Object.entries(record).map(([name, value]) => ({ name, value: Number(value) || 0 }));
+  Object.entries(record).map(([name, value]) => ({
+    name,
+    value: Number(value) || 0,
+  }));
 
 const CarbonResultsView = ({
   results,
@@ -101,7 +104,9 @@ const CarbonResultsView = ({
                 </Badge>
               </div>
               <div className="carbon-summary-sub mt-2">
-                {results.period_label || assessment?.reporting_period || "Not specified"}
+                {results.period_label ||
+                  assessment?.reporting_period ||
+                  "Not specified"}
               </div>
             </Card.Body>
           </Card>
@@ -179,7 +184,8 @@ const CarbonResultsView = ({
                 </div>
               ) : (
                 <p className="text-muted mb-0">
-                  Scopes are reported for business and organisational assessments.
+                  Scopes are reported for business and organisational
+                  assessments.
                 </p>
               )}
             </Card.Body>
@@ -210,7 +216,9 @@ const CarbonResultsView = ({
                           <div className="d-flex align-items-center gap-2">
                             <div className="carbon-progress">
                               <div
-                                style={{ width: `${Math.min(item.percentage, 100)}%` }}
+                                style={{
+                                  width: `${Math.min(item.percentage, 100)}%`,
+                                }}
                               />
                             </div>
                             <span>{fmt(item.percentage, 1)}%</span>
@@ -268,7 +276,10 @@ const CarbonResultsView = ({
           {recs.length ? (
             <div className="carbon-recommendations">
               {recs.map((item) => (
-                <div className="carbon-recommendation" key={`${item.category}-${item.title}`}>
+                <div
+                  className="carbon-recommendation"
+                  key={`${item.category}-${item.title}`}
+                >
                   <Badge bg="outline-secondary" className="me-2">
                     {item.priority ?? "-"}
                   </Badge>
@@ -276,7 +287,8 @@ const CarbonResultsView = ({
                     <strong>{item.title}</strong>
                     <p className="mb-1">{item.description}</p>
                     <small className="text-muted">
-                      Illustrative reduction: {fmt(item.estimated_reduction_kg)} kg CO2e
+                      Illustrative reduction: {fmt(item.estimated_reduction_kg)}{" "}
+                      kg CO2e
                     </small>
                   </div>
                 </div>
@@ -307,7 +319,9 @@ const CarbonResultsView = ({
               {activities.map((activity, index) => (
                 <tr key={activity.id || index}>
                   <td>
-                    <div className="text-capitalize">{activity.activity_type}</div>
+                    <div className="text-capitalize">
+                      {activity.activity_type}
+                    </div>
                     <small className="text-muted">{activity.category}</small>
                   </td>
                   <td>
@@ -338,7 +352,9 @@ const CarbonResultsView = ({
                       <span className="text-muted">No factor applied</span>
                     )}
                     {activity.calculation_note && (
-                      <div className="carbon-footnote">{activity.calculation_note}</div>
+                      <div className="carbon-footnote">
+                        {activity.calculation_note}
+                      </div>
                     )}
                   </td>
                 </tr>
@@ -358,13 +374,19 @@ const CarbonResultsView = ({
             <strong>Engine:</strong> {results.methodology?.engine_version} ·{" "}
             {results.methodology?.methodology_version}
           </p>
-          <p className="carbon-footnote mb-0">{results.methodology?.disclosure}</p>
+          <p className="carbon-footnote mb-0">
+            {results.methodology?.disclosure}
+          </p>
         </Card.Body>
       </Card>
 
       <div className="carbon-actions mt-3">
         {onDownloadCsv && (
-          <Button variant="outline-success" onClick={onDownloadCsv} disabled={downloadingCsv}>
+          <Button
+            variant="outline-success"
+            onClick={onDownloadCsv}
+            disabled={downloadingCsv}
+          >
             {downloadingCsv ? "Preparing CSV…" : "Download CSV report"}
           </Button>
         )}

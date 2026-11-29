@@ -77,8 +77,9 @@ const CarbonCalculator = () => {
           ...previous,
           activities: previous.activities.map((activity) => {
             const types =
-              loadedCatalog.categories.find((item) => item.key === activity.category)
-                ?.activity_types || [];
+              loadedCatalog.categories.find(
+                (item) => item.key === activity.category,
+              )?.activity_types || [];
             const activityType = activity.activity_type || types[0] || "";
             const units = Array.from(
               new Set(
@@ -99,7 +100,10 @@ const CarbonCalculator = () => {
           }),
         }));
       } catch (error) {
-        if (active) setCatalogError(messageOf(error, "Could not load calculator options"));
+        if (active)
+          setCatalogError(
+            messageOf(error, "Could not load calculator options"),
+          );
       } finally {
         if (active) setLoadingCatalog(false);
       }
@@ -111,7 +115,8 @@ const CarbonCalculator = () => {
   }, []);
 
   const activityTypesFor = (category) =>
-    catalog.categories.find((item) => item.key === category)?.activity_types || [];
+    catalog.categories.find((item) => item.key === category)?.activity_types ||
+    [];
 
   const unitsFor = (category, activityType) =>
     Array.from(
@@ -119,7 +124,8 @@ const CarbonCalculator = () => {
         factors
           .filter(
             (factor) =>
-              factor.category === category && factor.activity_type === activityType,
+              factor.category === category &&
+              factor.activity_type === activityType,
           )
           .map((factor) => factor.unit),
       ),
@@ -174,7 +180,9 @@ const CarbonCalculator = () => {
   const removeActivity = (index) =>
     setForm((previous) => ({
       ...previous,
-      activities: previous.activities.filter((_, position) => position !== index),
+      activities: previous.activities.filter(
+        (_, position) => position !== index,
+      ),
     }));
 
   const buildPayload = () => {
@@ -274,7 +282,9 @@ const CarbonCalculator = () => {
     try {
       const response = await createCarbonAssessment(buildPayload());
       toast.success("Assessment saved");
-      navigate(`/dashboard/carbon/assessments/${response.data?.assessment?.id}`);
+      navigate(
+        `/dashboard/carbon/assessments/${response.data?.assessment?.id}`,
+      );
     } catch (error) {
       setFormError(messageOf(error, "Could not save this assessment"));
     } finally {
@@ -294,16 +304,22 @@ const CarbonCalculator = () => {
         <div>
           <h2>Carbon footprint calculator</h2>
           <p className="text-muted mb-0">
-            Estimate emissions across energy, transport, waste, water, operations and
-            agriculture using administrator-approved emission factors.
+            Estimate emissions across energy, transport, waste, water,
+            operations and agriculture using administrator-approved emission
+            factors.
           </p>
         </div>
-        <Link className="btn btn-outline-success" to="/dashboard/carbon/history">
+        <Link
+          className="btn btn-outline-success"
+          to="/dashboard/carbon/history"
+        >
           View assessment history
         </Link>
       </div>
 
-      {loadingCatalog && <Alert variant="info">Loading calculator options…</Alert>}
+      {loadingCatalog && (
+        <Alert variant="info">Loading calculator options…</Alert>
+      )}
       {catalogError && <Alert variant="danger">{catalogError}</Alert>}
       {formError && (
         <Alert variant="danger" dismissible onClose={() => setFormError("")}>
@@ -317,11 +333,15 @@ const CarbonCalculator = () => {
             <div className="carbon-form-section-title">Assessment details</div>
             <Row className="g-3">
               <Col md={4}>
-                <Form.Label className="carbon-form-label">Assessment type</Form.Label>
+                <Form.Label className="carbon-form-label">
+                  Assessment type
+                </Form.Label>
                 <Form.Select
                   aria-label="Assessment type"
                   value={form.assessment_type}
-                  onChange={(event) => setField("assessment_type", event.target.value)}
+                  onChange={(event) =>
+                    setField("assessment_type", event.target.value)
+                  }
                 >
                   {(catalog.assessment_types.length
                     ? catalog.assessment_types
@@ -335,17 +355,22 @@ const CarbonCalculator = () => {
               </Col>
               <Col md={4}>
                 <Form.Label className="carbon-form-label">
-                  Subject name {form.assessment_type !== "personal" && "(required to save)"}
+                  Subject name{" "}
+                  {form.assessment_type !== "personal" && "(required to save)"}
                 </Form.Label>
                 <Form.Control
                   aria-label="Subject name"
                   value={form.subject_name}
                   placeholder="e.g. Main office, Fleet operations"
-                  onChange={(event) => setField("subject_name", event.target.value)}
+                  onChange={(event) =>
+                    setField("subject_name", event.target.value)
+                  }
                 />
               </Col>
               <Col md={4}>
-                <Form.Label className="carbon-form-label">Country code</Form.Label>
+                <Form.Label className="carbon-form-label">
+                  Country code
+                </Form.Label>
                 <Form.Control
                   aria-label="Country code"
                   value={form.country}
@@ -354,7 +379,9 @@ const CarbonCalculator = () => {
                 />
               </Col>
               <Col md={4}>
-                <Form.Label className="carbon-form-label">County / region</Form.Label>
+                <Form.Label className="carbon-form-label">
+                  County / region
+                </Form.Label>
                 <Form.Control
                   aria-label="County"
                   value={form.county}
@@ -362,16 +389,22 @@ const CarbonCalculator = () => {
                 />
               </Col>
               <Col md={4}>
-                <Form.Label className="carbon-form-label">Reporting period label</Form.Label>
+                <Form.Label className="carbon-form-label">
+                  Reporting period label
+                </Form.Label>
                 <Form.Control
                   aria-label="Reporting period"
                   value={form.reporting_period}
                   placeholder="e.g. Q1 2026"
-                  onChange={(event) => setField("reporting_period", event.target.value)}
+                  onChange={(event) =>
+                    setField("reporting_period", event.target.value)
+                  }
                 />
               </Col>
               <Col md={4}>
-                <Form.Label className="carbon-form-label">Industry (optional)</Form.Label>
+                <Form.Label className="carbon-form-label">
+                  Industry (optional)
+                </Form.Label>
                 <Form.Control
                   aria-label="Industry"
                   value={form.industry}
@@ -382,7 +415,9 @@ const CarbonCalculator = () => {
                 form.assessment_type === "organizational") && (
                 <>
                   <Col md={4}>
-                    <Form.Label className="carbon-form-label">Organisation name</Form.Label>
+                    <Form.Label className="carbon-form-label">
+                      Organisation name
+                    </Form.Label>
                     <Form.Control
                       aria-label="Organisation name"
                       value={form.organization_name}
@@ -392,7 +427,9 @@ const CarbonCalculator = () => {
                     />
                   </Col>
                   <Col md={4}>
-                    <Form.Label className="carbon-form-label">Organisation size</Form.Label>
+                    <Form.Label className="carbon-form-label">
+                      Organisation size
+                    </Form.Label>
                     <Form.Control
                       aria-label="Organisation size"
                       placeholder="e.g. 50-200 employees"
@@ -405,16 +442,22 @@ const CarbonCalculator = () => {
                 </>
               )}
               <Col md={4}>
-                <Form.Label className="carbon-form-label">Start date (optional)</Form.Label>
+                <Form.Label className="carbon-form-label">
+                  Start date (optional)
+                </Form.Label>
                 <Form.Control
                   type="date"
                   aria-label="Start date"
                   value={form.start_date}
-                  onChange={(event) => setField("start_date", event.target.value)}
+                  onChange={(event) =>
+                    setField("start_date", event.target.value)
+                  }
                 />
               </Col>
               <Col md={4}>
-                <Form.Label className="carbon-form-label">End date (optional)</Form.Label>
+                <Form.Label className="carbon-form-label">
+                  End date (optional)
+                </Form.Label>
                 <Form.Control
                   type="date"
                   aria-label="End date"
@@ -427,18 +470,24 @@ const CarbonCalculator = () => {
 
           <div className="carbon-form-section">
             <div className="d-flex justify-content-between align-items-center mb-3">
-              <div className="carbon-form-section-title mb-0">Activity data</div>
+              <div className="carbon-form-section-title mb-0">
+                Activity data
+              </div>
               <Button variant="outline-success" size="sm" onClick={addActivity}>
                 Add activity
               </Button>
             </div>
             <p className="carbon-hint mb-3">
-              Units shown are suggested from approved factors. Emission factor values are
-              managed by administrators and are never entered or embedded here.
+              Units shown are suggested from approved factors. Emission factor
+              values are managed by administrators and are never entered or
+              embedded here.
             </p>
             {form.activities.map((activity, index) => {
               const types = activityTypesFor(activity.category);
-              const unitSuggestions = unitsFor(activity.category, activity.activity_type);
+              const unitSuggestions = unitsFor(
+                activity.category,
+                activity.activity_type,
+              );
               return (
                 <div className="carbon-activity" key={index}>
                   <div className="carbon-activity-heading">
@@ -456,12 +505,18 @@ const CarbonCalculator = () => {
                   </div>
                   <Row className="g-3">
                     <Col md={4}>
-                      <Form.Label className="carbon-form-label">Category</Form.Label>
+                      <Form.Label className="carbon-form-label">
+                        Category
+                      </Form.Label>
                       <Form.Select
                         aria-label={`Category ${index + 1}`}
                         value={activity.category}
                         onChange={(event) =>
-                          setActivityField(index, "category", event.target.value)
+                          setActivityField(
+                            index,
+                            "category",
+                            event.target.value,
+                          )
                         }
                       >
                         {catalog.categories.map((item) => (
@@ -472,12 +527,18 @@ const CarbonCalculator = () => {
                       </Form.Select>
                     </Col>
                     <Col md={4}>
-                      <Form.Label className="carbon-form-label">Activity type</Form.Label>
+                      <Form.Label className="carbon-form-label">
+                        Activity type
+                      </Form.Label>
                       <Form.Select
                         aria-label={`Activity type ${index + 1}`}
                         value={activity.activity_type}
                         onChange={(event) =>
-                          setActivityField(index, "activity_type", event.target.value)
+                          setActivityField(
+                            index,
+                            "activity_type",
+                            event.target.value,
+                          )
                         }
                       >
                         {types.map((type) => (
@@ -488,7 +549,9 @@ const CarbonCalculator = () => {
                       </Form.Select>
                     </Col>
                     <Col md={2}>
-                      <Form.Label className="carbon-form-label">Quantity</Form.Label>
+                      <Form.Label className="carbon-form-label">
+                        Quantity
+                      </Form.Label>
                       <Form.Control
                         type="number"
                         min="0"
@@ -496,12 +559,18 @@ const CarbonCalculator = () => {
                         aria-label={`Quantity ${index + 1}`}
                         value={activity.quantity}
                         onChange={(event) =>
-                          setActivityField(index, "quantity", event.target.value)
+                          setActivityField(
+                            index,
+                            "quantity",
+                            event.target.value,
+                          )
                         }
                       />
                     </Col>
                     <Col md={2}>
-                      <Form.Label className="carbon-form-label">Unit</Form.Label>
+                      <Form.Label className="carbon-form-label">
+                        Unit
+                      </Form.Label>
                       <Form.Control
                         list={`carbon-units-${index}`}
                         aria-label={`Unit ${index + 1}`}
@@ -518,13 +587,19 @@ const CarbonCalculator = () => {
                       </datalist>
                     </Col>
                     <Col md={12}>
-                      <Form.Label className="carbon-form-label">Description (optional)</Form.Label>
+                      <Form.Label className="carbon-form-label">
+                        Description (optional)
+                      </Form.Label>
                       <Form.Control
                         aria-label={`Description ${index + 1}`}
                         value={activity.description}
                         placeholder="Optional note describing this activity"
                         onChange={(event) =>
-                          setActivityField(index, "description", event.target.value)
+                          setActivityField(
+                            index,
+                            "description",
+                            event.target.value,
+                          )
                         }
                       />
                     </Col>
@@ -537,7 +612,11 @@ const CarbonCalculator = () => {
                           aria-label={`Waste method ${index + 1}`}
                           value={activity.waste_method}
                           onChange={(event) =>
-                            setActivityField(index, "waste_method", event.target.value)
+                            setActivityField(
+                              index,
+                              "waste_method",
+                              event.target.value,
+                            )
                           }
                         >
                           <option value="">Select a method</option>
@@ -559,7 +638,11 @@ const CarbonCalculator = () => {
                             aria-label={`Fuel type ${index + 1}`}
                             value={activity.fuel_type}
                             onChange={(event) =>
-                              setActivityField(index, "fuel_type", event.target.value)
+                              setActivityField(
+                                index,
+                                "fuel_type",
+                                event.target.value,
+                              )
                             }
                           >
                             <option value="">Use distance-based factor</option>
@@ -571,7 +654,9 @@ const CarbonCalculator = () => {
                           </Form.Select>
                         </Col>
                         <Col md={4}>
-                          <Form.Label className="carbon-form-label">Fuel consumed (litres)</Form.Label>
+                          <Form.Label className="carbon-form-label">
+                            Fuel consumed (litres)
+                          </Form.Label>
                           <Form.Control
                             type="number"
                             min="0"
@@ -579,12 +664,18 @@ const CarbonCalculator = () => {
                             aria-label={`Fuel litres ${index + 1}`}
                             value={activity.fuel_litres}
                             onChange={(event) =>
-                              setActivityField(index, "fuel_litres", event.target.value)
+                              setActivityField(
+                                index,
+                                "fuel_litres",
+                                event.target.value,
+                              )
                             }
                           />
                         </Col>
                         <Col md={4}>
-                          <Form.Label className="carbon-form-label">Distance (km)</Form.Label>
+                          <Form.Label className="carbon-form-label">
+                            Distance (km)
+                          </Form.Label>
                           <Form.Control
                             type="number"
                             min="0"
@@ -592,14 +683,19 @@ const CarbonCalculator = () => {
                             aria-label={`Distance ${index + 1}`}
                             value={activity.distance_km}
                             onChange={(event) =>
-                              setActivityField(index, "distance_km", event.target.value)
+                              setActivityField(
+                                index,
+                                "distance_km",
+                                event.target.value,
+                              )
                             }
                           />
                         </Col>
                         <Col md={12}>
                           <p className="carbon-hint mb-0">
-                            When fuel data is supplied, the distance-based value is not
-                            used, preventing double counting of the same journey.
+                            When fuel data is supplied, the distance-based value
+                            is not used, preventing double counting of the same
+                            journey.
                           </p>
                         </Col>
                       </>
@@ -614,7 +710,11 @@ const CarbonCalculator = () => {
             <Button variant="success" onClick={handleSave} disabled={busy}>
               {busy ? "Working…" : "Calculate & save assessment"}
             </Button>
-            <Button variant="outline-success" onClick={handlePreview} disabled={busy}>
+            <Button
+              variant="outline-success"
+              onClick={handlePreview}
+              disabled={busy}
+            >
               Preview without saving
             </Button>
             <Button variant="link" onClick={handleReset} disabled={busy}>
@@ -627,8 +727,8 @@ const CarbonCalculator = () => {
       {results && (
         <div className="mt-4">
           <Alert variant="info">
-            This is a preview and has not been saved. Use “Calculate &amp; save assessment”
-            to keep it in your history and enable the CSV report.
+            This is a preview and has not been saved. Use “Calculate &amp; save
+            assessment” to keep it in your history and enable the CSV report.
           </Alert>
           <CarbonResultsView
             results={results}

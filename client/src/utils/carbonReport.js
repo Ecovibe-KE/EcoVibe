@@ -12,8 +12,10 @@ const number = (value, digits = 2) => {
  */
 export const downloadCarbonPdf = ({ assessment, results, recommendations }) => {
   const doc = new jsPDF();
-  const subject = assessment?.subject_name || results?.subject_name || "Assessment";
-  const period = results?.period_label || assessment?.reporting_period || "Not specified";
+  const subject =
+    assessment?.subject_name || results?.subject_name || "Assessment";
+  const period =
+    results?.period_label || assessment?.reporting_period || "Not specified";
 
   doc.setFontSize(18);
   doc.text("EcoVibe Carbon Footprint Report", 14, 22);
@@ -34,7 +36,10 @@ export const downloadCarbonPdf = ({ assessment, results, recommendations }) => {
       ["Total kg CO2e", number(results?.totals?.kg_co2e)],
       ["Total tonnes CO2e", number(results?.totals?.tonnes_co2e, 4)],
       ["Status", results?.status || "completed"],
-      ["Result status detail", results?.warnings?.length ? "partial" : "complete"],
+      [
+        "Result status detail",
+        results?.warnings?.length ? "partial" : "complete",
+      ],
     ],
     theme: "grid",
   });
@@ -79,6 +84,8 @@ export const downloadCarbonPdf = ({ assessment, results, recommendations }) => {
     pageHeight - 14,
   );
 
-  const safeName = String(subject).replace(/[^a-z0-9]+/gi, "-").toLowerCase();
+  const safeName = String(subject)
+    .replace(/[^a-z0-9]+/gi, "-")
+    .toLowerCase();
   doc.save(`ecovibe-carbon-${safeName || "report"}.pdf`);
 };
