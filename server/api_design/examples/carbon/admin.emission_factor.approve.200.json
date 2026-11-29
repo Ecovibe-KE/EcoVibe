@@ -1,0 +1,10 @@
+{
+  "status": "success",
+  "message": "Emission factor approved",
+  "data": {
+    "id": 42,
+    "name": "Documented factor",
+    "approval_status": "approved",
+    "is_active": true
+  }
+}

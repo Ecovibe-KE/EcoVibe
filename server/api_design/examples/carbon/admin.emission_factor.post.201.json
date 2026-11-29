@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "message": "Emission factor created",
+  "data": {
+    "id": 42,
+    "name": "Documented factor",
+    "category": "energy",
+    "activity_type": "generator",
+    "emission_value": 2.0,
+    "unit": "litre",
+    "greenhouse_gas": "CO2e",
+    "co2e_conversion_basis": "IPCC AR5 GWP100",
+    "geographic_applicability": "Kenya (test)",
+    "country": "KE",
+    "source_organization": "Test authority",
+    "source_reference": "Official reference",
+    "publication_year": 2024,
+    "methodology_version": "Test v1",
+    "approval_status": "pending",
+    "is_active": true
+  }
+}

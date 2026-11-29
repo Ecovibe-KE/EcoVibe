@@ -1,0 +1,22 @@
+{
+  "status": "success",
+  "message": "Results retrieved",
+  "data": {
+    "id": 8,
+    "assessment_id": 12,
+    "total_kg_co2e": 49.27,
+    "total_tonnes_co2e": 0.04927,
+    "by_category": { "energy": 49.27 },
+    "by_gas": { "CO2": 49.27 },
+    "by_scope": {},
+    "hotspots": [
+      { "category": "energy", "kg_co2e": 49.27, "percentage": 100.0 }
+    ],
+    "waste_metrics": { "total_waste_tonnes": 0 },
+    "period_label": "2025-01-01 to 2025-12-31",
+    "status": "completed",
+    "methodology_version": "EcoVibe GHG Protocol / IPCC AR5 GWP100 v1.0",
+    "engine_version": "1.0.0",
+    "calculated_at": "2026-11-28T10:00:00+00:00"
+  }
+}
