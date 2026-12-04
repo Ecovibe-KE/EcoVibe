@@ -15,6 +15,7 @@ Welcome to EcoVibe, a web application designed to promote eco-friendly living an
 - [Running MegaLinter Locally](#running-megalinter-locally)
 - [Makefile Usage](#makefile-usage)
 - [GitHub Actions](#github-actions)
+- [Carbon Footprint Calculator](docs/carbon-calculator.md)
 
 ## Project Overview
 

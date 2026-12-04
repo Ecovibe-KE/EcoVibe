@@ -70,6 +70,24 @@ const NAV_ITEMS = [
     alt: "User Management",
   },
   { to: "/dashboard/tickets", icon: tickets, label: "Tickets", alt: "Tickets" },
+  {
+    to: "/dashboard/carbon",
+    icon: services,
+    label: "Carbon Calculator",
+    alt: "Carbon",
+  },
+  {
+    to: "/dashboard/carbon/history",
+    icon: resources,
+    label: "Carbon History",
+    alt: "Carbon History",
+  },
+  {
+    to: "/dashboard/carbon/factors",
+    icon: gears,
+    label: "Emission Factors",
+    alt: "Emission Factors",
+  },
 ];
 
 // Client-side UI filtering only—does not enforce security.
@@ -80,6 +98,8 @@ const CLIENT_ALLOWED_ROUTES = [
   "/dashboard/profile",
   "/dashboard/payments",
   "/dashboard/tickets",
+  "/dashboard/carbon",
+  "/dashboard/carbon/history",
 ];
 
 function TopNavbar() {

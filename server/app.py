@@ -83,6 +83,7 @@ def create_app(config_name="development"):
         token,
         user,
         master,
+        carbon,
     )
 
     # Register Blueprints

@@ -47,6 +47,12 @@ import ServiceAdmin from "./admin/ServiceAdmin.jsx";
 import InvoiceDashboard from "./InvoiceDashboard.jsx";
 import ServicesSection from "./Services.jsx";
 
+// Carbon footprint calculator pages
+import CarbonCalculator from "./carbon/CarbonCalculator.jsx";
+import CarbonHistory from "./carbon/CarbonHistory.jsx";
+import CarbonAssessmentDetail from "./carbon/CarbonAssessmentDetail.jsx";
+import CarbonFactorAdmin from "./carbon/CarbonFactorAdmin.jsx";
+
 // Lazy loaded page
 const PrivacyPolicy = lazy(() => import("./PrivacyPolicy.jsx"));
 
@@ -151,6 +157,30 @@ function App() {
                 </div>
               }
             />
+            <Route
+              path="carbon"
+              element={
+                <div className="p-4">
+                  <CarbonCalculator />
+                </div>
+              }
+            />
+            <Route
+              path="carbon/history"
+              element={
+                <div className="p-4">
+                  <CarbonHistory />
+                </div>
+              }
+            />
+            <Route
+              path="carbon/assessments/:id"
+              element={
+                <div className="p-4">
+                  <CarbonAssessmentDetail />
+                </div>
+              }
+            />
 
             {/* Role-restricted dashboard pages - Admin only */}
             <Route
@@ -182,6 +212,14 @@ function App() {
               element={
                 <RequireRole allowedRoles={["admin", "super_admin"]}>
                   <PartnershipAdmin />
+                </RequireRole>
+              }
+            />
+            <Route
+              path="carbon/factors"
+              element={
+                <RequireRole allowedRoles={["admin", "super_admin"]}>
+                  <CarbonFactorAdmin />
                 </RequireRole>
               }
             />

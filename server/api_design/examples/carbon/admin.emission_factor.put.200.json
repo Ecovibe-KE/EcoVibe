@@ -1,0 +1,14 @@
+{
+  "status": "success",
+  "message": "Emission factor updated",
+  "data": {
+    "id": 42,
+    "name": "Documented factor",
+    "category": "energy",
+    "activity_type": "generator",
+    "emission_value": 2.1,
+    "unit": "litre",
+    "approval_status": "approved",
+    "is_active": true
+  }
+}
