@@ -1,0 +1,13 @@
+# Repo path: client/Caddyfile.static
+# Internal static file server inside the client container (the public Caddy proxies to it).
+# try_files gives single-page-app routing: /dashboard etc. fall back to index.html.
+
+:80 {
+	root * /srv
+	encode gzip zstd
+	try_files {path} /index.html
+	file_server
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+}
