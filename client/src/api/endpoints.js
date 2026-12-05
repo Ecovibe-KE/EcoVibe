@@ -69,4 +69,19 @@ export const ENDPOINTS = {
   partnerships: "/partnerships",
   partnershipById: (id) => `/partnerships/${id}`,
   partnershipStatus: (id) => `/partnerships/${id}/status`,
+
+  // Carbon footprint calculator
+  carbonCalculate: "/carbon/calculate",
+  carbonAssessments: "/carbon/assessments",
+  carbonAssessmentById: (id) => `/carbon/assessments/${id}`,
+  carbonAssessmentResults: (id) => `/carbon/assessments/${id}/results`,
+  carbonAssessmentReport: (id) => `/carbon/assessments/${id}/report.csv`,
+  carbonRecommendations: (id) => `/carbon/recommendations/${id}`,
+  carbonCategories: "/carbon/categories",
+  carbonEmissionFactors: "/carbon/emission-factors",
+  adminCarbonAssessments: "/admin/carbon/assessments",
+  adminCarbonEmissionFactors: "/admin/carbon/emission-factors",
+  adminCarbonEmissionFactorById: (id) => `/admin/carbon/emission-factors/${id}`,
+  adminCarbonEmissionFactorApprove: (id) =>
+    `/admin/carbon/emission-factors/${id}/approve`,
 };

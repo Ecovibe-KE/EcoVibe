@@ -135,24 +135,22 @@ const Partnerships = () => {
         sustainable, environment-friendly initiatives and grow your impact.
       </p>
 
-      {loading? (
+      {loading ? (
         <div className="d-flex justify-content-center align-items-center py-5">
           <Spinner animation="border" variant="success" />
           <span className="ms-2 text-secondary">Loading opportunities...</span>
         </div>
-      ): opportunities.length === 0 ? (
+      ) : opportunities.length === 0 ? (
         <div
           className="card border-0 shadow-sm rounded-4 p-4 p-md-5 text-center mx-auto my-4"
           style={{ maxWidth: 720 }}
         >
-          <h2 className="fw-bold text-dark mb-3">
-            Partnership Opportunities
-          </h2>
+          <h2 className="fw-bold text-dark mb-3">Partnership Opportunities</h2>
           <p className="text-muted mb-3">
             Ecovibe Kenya welcomes strategic partnerships and collaborations
-            from all sectors, including private businesses, public
-            institutions, (International)/Non Governmental Organizations, as
-            well as community initiatives.
+            from all sectors, including private businesses, public institutions,
+            (International)/Non Governmental Organizations, as well as community
+            initiatives.
           </p>
           <p className="text-muted mb-3">
             We are actively seeking forward thinking partners to co-create
@@ -186,8 +184,8 @@ const Partnerships = () => {
                   Sustainability Initiatives:
                 </span>
                 <span>
-                  We co-design and implement localized green projects that
-                  drive measurable environmental impact.
+                  We co-design and implement localized green projects that drive
+                  measurable environmental impact.
                 </span>
               </li>
               <li className="d-flex">
@@ -195,8 +193,8 @@ const Partnerships = () => {
                   Knowledge &amp; Resource Sharing:
                 </span>
                 <span>
-                  We invite technical experts and advocacy groups to join
-                  forces in accelerating sustainable development.
+                  We invite technical experts and advocacy groups to join forces
+                  in accelerating sustainable development.
                 </span>
               </li>
             </ul>
@@ -204,8 +202,8 @@ const Partnerships = () => {
 
           <p className="text-muted mb-0">
             If your organization shares our vision of eliminating waste and
-            driving a circular economy in Kenya, we want to hear from you.
-            Reach out to our partnership team today to discuss how we can work
+            driving a circular economy in Kenya, we want to hear from you. Reach
+            out to our partnership team today to discuss how we can work
             together.
           </p>
           {/* <p className="small fw-medium text-secondary mb-0">

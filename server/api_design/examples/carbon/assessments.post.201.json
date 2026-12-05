@@ -1,0 +1,17 @@
+{
+  "status": "success",
+  "message": "Assessment created successfully",
+  "data": {
+    "assessment": {
+      "id": 12,
+      "owner_id": 3,
+      "assessment_type": "personal",
+      "subject_name": "Nairobi household",
+      "country": "KE",
+      "status": "completed",
+      "total_kg_co2e": 49.27,
+      "total_tonnes_co2e": 0.04927
+    },
+    "results": { "status": "completed", "totals": { "kg_co2e": 49.27 } }
+  }
+}

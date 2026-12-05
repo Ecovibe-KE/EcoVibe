@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "message": "Emission factors retrieved successfully",
+  "data": {
+    "emission_factors": [
+      {
+        "id": 1,
+        "name": "Kenya national grid electricity (CO2, H1 2024/25)",
+        "category": "energy",
+        "activity_type": "electricity",
+        "emission_value": 0.04927,
+        "unit": "kWh",
+        "greenhouse_gas": "CO2",
+        "country": "KE",
+        "source_organization": "Energy and Petroleum Regulatory Authority (EPRA), Kenya",
+        "source_reference": "EPRA Bi-Annual Energy & Petroleum Statistics Report FY 2024/2025",
+        "publication_year": 2025,
+        "approval_status": "approved",
+        "is_active": true
+      }
+    ],
+    "pagination": { "page": 1, "pages": 1, "per_page": 10, "total": 1 }
+  }
+}

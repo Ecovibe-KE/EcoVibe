@@ -120,7 +120,8 @@ const Homepage = () => {
                   <p className="hero-copy">
                     We provide grassroots empowerment through sensitization
                     trainings to build knowledge on various economic endeavors
-                    at the ward level, to be replicated at the county and national level
+                    at the ward level, to be replicated at the county and
+                    national level
                   </p>
                   <div className="d-flex flex-wrap gap-3 mt-4">
                     <Link to="/contact">

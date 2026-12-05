@@ -1,0 +1,54 @@
+{
+  "status": "success",
+  "message": "Footprint calculated",
+  "data": {
+    "status": "completed",
+    "assessment_type": "personal",
+    "subject_name": "Nairobi household",
+    "country": "KE",
+    "totals": { "kg_co2e": 49.27, "tonnes_co2e": 0.04927 },
+    "by_category": { "energy": 49.27 },
+    "by_gas": { "CO2": 49.27 },
+    "by_scope": {},
+    "hotspots": [
+      { "category": "energy", "kg_co2e": 49.27, "percentage": 100.0 }
+    ],
+    "waste_metrics": {
+      "total_waste_tonnes": 0,
+      "total_diverted_tonnes": 0,
+      "recycling_rate_percent": 0,
+      "waste_recovery_rate_percent": 0
+    },
+    "recommendations": [
+      {
+        "category": "energy",
+        "title": "Improve energy efficiency",
+        "description": "Illustrative planning estimate, not a verified saving.",
+        "priority": 1,
+        "estimated_reduction_kg": 4.927
+      }
+    ],
+    "warnings": [],
+    "methodology": {
+      "engine_version": "1.0.0",
+      "methodology_version": "EcoVibe GHG Protocol / IPCC AR5 GWP100 v1.0",
+      "disclosure": "Calculated estimate using administrator-approved factors."
+    },
+    "activities": [
+      {
+        "category": "energy",
+        "activity_type": "electricity",
+        "quantity": 1000,
+        "unit": "kWh",
+        "factor_snapshot": {
+          "emission_value": 0.04927,
+          "source_organization": "Energy and Petroleum Regulatory Authority (EPRA), Kenya",
+          "source_reference": "EPRA Bi-Annual Energy & Petroleum Statistics Report FY 2024/2025",
+          "publication_year": 2025
+        },
+        "scope": null,
+        "emissions_kg_co2e": 49.27
+      }
+    ]
+  }
+}
