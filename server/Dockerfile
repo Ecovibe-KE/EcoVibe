@@ -1,8 +1,7 @@
-# Goes in the repo at: server/Dockerfile
-# Build context is ./server (see the workflow), so paths below are relative to server/.
+# Repo path: server/Dockerfile   (build context: ./server)
 
 # ---------- build stage: resolve deps from the Pipfile ----------
-FROM python:3.13-slim AS builder
+FROM python:3.12-slim AS builder
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential libpq-dev \
@@ -11,15 +10,16 @@ RUN apt-get update \
 RUN pip install --no-cache-dir pipenv
 
 WORKDIR /build
-COPY Pipfile Pipfile.lock ./
-
-# Export the locked deps to a plain requirements file and install into a venv
-RUN pipenv requirements > requirements.txt \
+# Pipfile.lock is gitignored in this repo, so it is generated here from the Pipfile
+# (runtime packages only; dev packages like pytest/black are left out).
+COPY Pipfile ./
+RUN pipenv lock \
+    && pipenv requirements > requirements.txt \
     && python -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
 
 # ---------- runtime stage ----------
-FROM python:3.13-slim
+FROM python:3.12-slim
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libpq5 curl \
@@ -35,9 +35,8 @@ WORKDIR /app
 COPY --chown=appuser:appuser . .
 USER appuser
 
-# IMPORTANT: set this to whatever your Railway "Start Command" uses,
-# e.g. "app:app", "wsgi:app", or "app:create_app()".
-ENV GUNICORN_APP="app:app" \
+# wsgi.py does `app = create_app()`
+ENV GUNICORN_APP="wsgi:app" \
     PORT=5000 \
     WEB_CONCURRENCY=3
 
